@@ -1,0 +1,447 @@
+
+gameplay.png
+size: 1024, 1024
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+arrow
+  rotate: false
+  xy: 645, 555
+  size: 128, 64
+  orig: 128, 64
+  offset: 0, 0
+  index: -1
+avatar_guest
+  rotate: false
+  xy: 515, 881
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+avatar_player
+  rotate: false
+  xy: 1, 165
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+background
+  rotate: false
+  xy: 1, 497
+  size: 512, 512
+  orig: 512, 512
+  offset: 0, 0
+  index: -1
+black_bishop
+  rotate: false
+  xy: 905, 751
+  size: 60, 60
+  orig: 60, 60
+  offset: 0, 0
+  index: -1
+black_king
+  rotate: false
+  xy: 645, 361
+  size: 60, 60
+  orig: 60, 60
+  offset: 0, 0
+  index: -1
+black_knight
+  rotate: false
+  xy: 711, 493
+  size: 60, 60
+  orig: 60, 60
+  offset: 0, 0
+  index: -1
+black_pawn
+  rotate: false
+  xy: 775, 557
+  size: 60, 60
+  orig: 60, 60
+  offset: 0, 0
+  index: -1
+black_queen
+  rotate: false
+  xy: 391, 35
+  size: 60, 60
+  orig: 60, 60
+  offset: 0, 0
+  index: -1
+black_rook
+  rotate: false
+  xy: 711, 431
+  size: 60, 60
+  orig: 60, 60
+  offset: 0, 0
+  index: -1
+bot
+  rotate: false
+  xy: 515, 751
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: 1
+bot
+  rotate: false
+  xy: 645, 881
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: 2
+bot
+  rotate: false
+  xy: 1, 35
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: 3
+bot
+  rotate: false
+  xy: 131, 165
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: 4
+bot
+  rotate: false
+  xy: 515, 621
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: 5
+bot
+  rotate: false
+  xy: 645, 751
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: 6
+capture_ring
+  rotate: false
+  xy: 775, 881
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+check_glow
+  rotate: false
+  xy: 131, 35
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+class_best
+  rotate: false
+  xy: 971, 961
+  size: 48, 48
+  orig: 48, 48
+  offset: 0, 0
+  index: -1
+class_blunder
+  rotate: false
+  xy: 971, 911
+  size: 48, 48
+  orig: 48, 48
+  offset: 0, 0
+  index: -1
+class_book
+  rotate: false
+  xy: 971, 861
+  size: 48, 48
+  orig: 48, 48
+  offset: 0, 0
+  index: -1
+class_brilliant
+  rotate: false
+  xy: 971, 811
+  size: 48, 48
+  orig: 48, 48
+  offset: 0, 0
+  index: -1
+class_excellent
+  rotate: false
+  xy: 967, 761
+  size: 48, 48
+  orig: 48, 48
+  offset: 0, 0
+  index: -1
+class_good
+  rotate: false
+  xy: 969, 711
+  size: 48, 48
+  orig: 48, 48
+  offset: 0, 0
+  index: -1
+class_great
+  rotate: false
+  xy: 969, 661
+  size: 48, 48
+  orig: 48, 48
+  offset: 0, 0
+  index: -1
+class_inaccuracy
+  rotate: false
+  xy: 969, 611
+  size: 48, 48
+  orig: 48, 48
+  offset: 0, 0
+  index: -1
+class_miss
+  rotate: false
+  xy: 969, 561
+  size: 48, 48
+  orig: 48, 48
+  offset: 0, 0
+  index: -1
+class_mistake
+  rotate: false
+  xy: 711, 381
+  size: 48, 48
+  orig: 48, 48
+  offset: 0, 0
+  index: -1
+highlight_hint
+  rotate: false
+  xy: 261, 165
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+highlight_last_move
+  rotate: false
+  xy: 515, 491
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+highlight_selected
+  rotate: false
+  xy: 645, 621
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+icon_analysis
+  rotate: false
+  xy: 905, 945
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+icon_back
+  rotate: false
+  xy: 391, 229
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+icon_close
+  rotate: false
+  xy: 775, 685
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+icon_draw
+  rotate: false
+  xy: 515, 295
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+icon_flip
+  rotate: false
+  xy: 645, 489
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+icon_hint
+  rotate: false
+  xy: 905, 879
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+icon_history
+  rotate: false
+  xy: 391, 163
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+icon_next
+  rotate: false
+  xy: 457, 229
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+icon_play
+  rotate: false
+  xy: 775, 619
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+icon_prev
+  rotate: false
+  xy: 645, 423
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+icon_profile
+  rotate: false
+  xy: 905, 813
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+icon_resign
+  rotate: false
+  xy: 391, 97
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+icon_settings
+  rotate: false
+  xy: 457, 163
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+icon_sound_off
+  rotate: false
+  xy: 457, 97
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+icon_sound_on
+  rotate: false
+  xy: 841, 685
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+icon_undo
+  rotate: false
+  xy: 841, 619
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+icon_wifi
+  rotate: false
+  xy: 581, 295
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+logo
+  rotate: false
+  xy: 1, 295
+  size: 512, 200
+  orig: 512, 200
+  offset: 0, 0
+  index: -1
+move_dot
+  rotate: false
+  xy: 775, 751
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+particle_confetti
+  rotate: false
+  xy: 103, 17
+  size: 16, 16
+  orig: 16, 16
+  offset: 0, 0
+  index: -1
+particle_smoke
+  rotate: false
+  xy: 1, 1
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+particle_spark
+  rotate: false
+  xy: 35, 1
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+particle_star
+  rotate: false
+  xy: 69, 1
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+pixel
+  rotate: false
+  xy: 515, 91
+  size: 4, 4
+  orig: 4, 4
+  offset: 0, 0
+  index: -1
+square_dark
+  rotate: false
+  xy: 261, 35
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+square_light
+  rotate: false
+  xy: 515, 361
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+white_bishop
+  rotate: false
+  xy: 837, 557
+  size: 60, 60
+  orig: 60, 60
+  offset: 0, 0
+  index: -1
+white_king
+  rotate: false
+  xy: 453, 35
+  size: 60, 60
+  orig: 60, 60
+  offset: 0, 0
+  index: -1
+white_knight
+  rotate: false
+  xy: 907, 689
+  size: 60, 60
+  orig: 60, 60
+  offset: 0, 0
+  index: -1
+white_pawn
+  rotate: false
+  xy: 907, 627
+  size: 60, 60
+  orig: 60, 60
+  offset: 0, 0
+  index: -1
+white_queen
+  rotate: false
+  xy: 647, 299
+  size: 60, 60
+  orig: 60, 60
+  offset: 0, 0
+  index: -1
+white_rook
+  rotate: false
+  xy: 907, 565
+  size: 60, 60
+  orig: 60, 60
+  offset: 0, 0
+  index: -1
