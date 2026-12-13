@@ -4,9 +4,17 @@ import com.badlogic.gdx.Application;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.assets.AssetManager;
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.utils.Logger;
 import si.um.feri.dukaric.assets.AssetDescriptors;
+import si.um.feri.dukaric.config.GameConfig;
+import si.um.feri.dukaric.screen.IntroScreen;
 
 /** Glavni razred igre – vsebuje EDINO instanco {@link AssetManager}. */
 public class ChessGame extends Game {
@@ -44,6 +52,32 @@ public class ChessGame extends Game {
         assetManager.finishLoading();   // blokira, dokler se vse ne naloži
 
         batch = new SpriteBatch();
+
+        registerCustomStyles();
+
+        // Prvi zaslon igre – Game sam kliče show() / render() / resize() tega zaslona
+        setScreen(new IntroScreen(this));
+    }
+
+    /**
+     * Fonti v preobleki (skin) "shade" so zelo majhni, zato v Skin dodamo še lastna stila,
+     * ki uporabljata naš Hiero font (Nunito). Uporaba: new Label("...", skin, GameConfig.STYLE_NUNITO)
+     */
+    private void registerCustomStyles() {
+        Skin skin = assetManager.get(AssetDescriptors.UI_SKIN);
+        BitmapFont font = assetManager.get(AssetDescriptors.UI_FONT);
+
+        // Linear filter: font je lepši, ko ga povečamo/pomanjšamo (setFontScale)
+        font.getRegion().getTexture().setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+
+        Label.LabelStyle labelStyle = new Label.LabelStyle(font, Color.WHITE);
+        skin.add(GameConfig.STYLE_NUNITO, labelStyle);
+
+        // kopija privzetega stila gumba iz preobleke (ozadja gumba ostanejo), zamenjamo le font
+        TextButton.TextButtonStyle buttonStyle =
+            new TextButton.TextButtonStyle(skin.get(TextButton.TextButtonStyle.class));
+        buttonStyle.font = font;
+        skin.add(GameConfig.STYLE_NUNITO, buttonStyle);
     }
 
     public AssetManager getAssetManager() {
