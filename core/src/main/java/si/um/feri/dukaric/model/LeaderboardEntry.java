@@ -3,13 +3,16 @@ package si.um.feri.dukaric.model;
 /** En vnos na lestvici: igralec in njegov rezultat (ocena/rating ter zmage, remiji, porazi). */
 public class LeaderboardEntry {
 
-    private final String name;
-    private final String avatarRegion;   // ime regije v atlasu (avatar_player, avatar_guest, bot)
-    private final int avatarIndex;       // indeks regije (za bot_1..bot_6), sicer -1
-    private final int rating;
-    private final int wins;
-    private final int draws;
-    private final int losses;
+    private String name;
+    private String avatarRegion;   // ime regije v atlasu (avatar_player, avatar_guest, bot)
+    private int avatarIndex;       // indeks regije (za bot_1..bot_6), sicer -1
+    private int rating;
+    private int wins;
+    private int draws;
+    private int losses;
+
+    // Prazen konstruktor za branje iz JSON.
+    public LeaderboardEntry() { }
 
     public LeaderboardEntry(String name, String avatarRegion, int avatarIndex,
                             int rating, int wins, int draws, int losses) {

@@ -3,7 +3,6 @@ package si.um.feri.dukaric.screen;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.assets.AssetManager;
-import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Interpolation;
@@ -43,7 +42,6 @@ public class IntroScreen extends ScreenAdapter {
     private Stage stage;
 
     private TextureAtlas gameplayAtlas;
-    private Sound checkSound;
 
     private float boardX;   // spodnji levi kot šahovnice
     private float boardY;
@@ -62,7 +60,6 @@ public class IntroScreen extends ScreenAdapter {
 
         // viri so že naloženi v ChessGame.create() (finishLoading), tukaj jih le vzamemo
         gameplayAtlas = assetManager.get(AssetDescriptors.GAMEPLAY);
-        checkSound = assetManager.get(AssetDescriptors.CHECK_SOUND);
 
         boardX = (GameConfig.HUD_WIDTH - BOARD_SIZE) / 2f;
         boardY = 170f;
@@ -195,7 +192,7 @@ public class IntroScreen extends ScreenAdapter {
             Actions.fadeIn(0.2f),
             // a1 -> g7 je ena diagonala; pow3In = počasi začne, hitro "udari"
             Actions.moveTo(cellX(6), cellY(6), QUEEN_SLIDE_DURATION, Interpolation.pow3In),
-            Actions.run(() -> checkSound.play())
+            Actions.run(() -> game.playSound(AssetDescriptors.CHECK_SOUND))
         ));
     }
 

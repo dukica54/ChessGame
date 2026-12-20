@@ -4,6 +4,10 @@ import com.badlogic.gdx.Application;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.assets.AssetManager;
+import com.badlogic.gdx.assets.AssetDescriptor;
+import com.badlogic.gdx.audio.Music;
+import com.badlogic.gdx.audio.Sound;
+import si.um.feri.dukaric.common.GameManager;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -21,6 +25,7 @@ public class ChessGame extends Game {
 
     private AssetManager assetManager;   // EDINA instanca v celi igri
     private SpriteBatch batch;
+    private Music music;
 
     @Override
     public void create() {
@@ -44,6 +49,7 @@ public class ChessGame extends Game {
         assetManager.load(AssetDescriptors.GAME_END_SOUND);
         assetManager.load(AssetDescriptors.CLICK_SOUND);
         assetManager.load(AssetDescriptors.MENU_MUSIC);
+        assetManager.load(AssetDescriptors.GAME_MUSIC);
 
         assetManager.load(AssetDescriptors.CAPTURE_EFFECT);
         assetManager.load(AssetDescriptors.WIN_EFFECT);
@@ -78,6 +84,25 @@ public class ChessGame extends Game {
             new TextButton.TextButtonStyle(skin.get(TextButton.TextButtonStyle.class));
         buttonStyle.font = font;
         skin.add(GameConfig.STYLE_NUNITO, buttonStyle);
+    }
+
+    public void playMusic(AssetDescriptor<Music> track) {
+        Music next = assetManager.get(track);
+        if (music != null && music != next) music.stop();
+        music = next;
+        if (GameManager.INSTANCE.isEnabled(GameManager.MUSIC)) {
+            music.setLooping(true);
+            music.setVolume(0.35f);
+            if (!music.isPlaying()) music.play();
+        } else {
+            music.stop();
+        }
+    }
+
+    public void playSound(AssetDescriptor<Sound> sound) {
+        if (GameManager.INSTANCE.isEnabled(GameManager.SOUNDS)) {
+            assetManager.get(sound).play();
+        }
     }
 
     public AssetManager getAssetManager() {

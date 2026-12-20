@@ -18,6 +18,7 @@ public class AssetPaths {
     public static final String CLICK_SOUND = "sounds/click.wav";
 
     public static final String MENU_MUSIC = "music/menu.ogg";
+    public static final String GAME_MUSIC = "music/game.wav";
 
     public static final String CAPTURE_EFFECT = "particles/capture.p";
     public static final String WIN_EFFECT = "particles/win.p";

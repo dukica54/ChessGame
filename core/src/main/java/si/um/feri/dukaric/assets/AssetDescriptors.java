@@ -44,6 +44,8 @@ public class AssetDescriptors {
     // Glasba
     public static final AssetDescriptor<Music> MENU_MUSIC =
         new AssetDescriptor<>(AssetPaths.MENU_MUSIC, Music.class);
+    public static final AssetDescriptor<Music> GAME_MUSIC =
+        new AssetDescriptor<>(AssetPaths.GAME_MUSIC, Music.class);
 
     // Delci – slike vzame iz našega atlasa (ime slike v .p = ime regije)
     public static final AssetDescriptor<ParticleEffect> CAPTURE_EFFECT =

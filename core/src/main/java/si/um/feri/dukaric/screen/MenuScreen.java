@@ -3,7 +3,6 @@ package si.um.feri.dukaric.screen;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.assets.AssetManager;
-import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
@@ -26,7 +25,7 @@ import si.um.feri.dukaric.assets.AssetDescriptors;
 import si.um.feri.dukaric.assets.RegionNames;
 import si.um.feri.dukaric.config.GameConfig;
 
-/** Glavni meni: IGRAJ, LESTVICA, IZHOD. */
+/** Glavni meni: IGRAJ, LESTVICA, NASTAVITVE, IZHOD. */
 public class MenuScreen extends ScreenAdapter {
 
     private final ChessGame game;
@@ -37,7 +36,6 @@ public class MenuScreen extends ScreenAdapter {
 
     private Skin skin;
     private TextureAtlas gameplayAtlas;
-    private Sound clickSound;
 
     public MenuScreen(ChessGame game) {
         this.game = game;
@@ -46,12 +44,12 @@ public class MenuScreen extends ScreenAdapter {
 
     @Override
     public void show() {
+        game.playMusic(AssetDescriptors.MENU_MUSIC);
         viewport = new FitViewport(GameConfig.HUD_WIDTH, GameConfig.HUD_HEIGHT);
         stage = new Stage(viewport, game.getBatch());
 
         skin = assetManager.get(AssetDescriptors.UI_SKIN);
         gameplayAtlas = assetManager.get(AssetDescriptors.GAMEPLAY);
-        clickSound = assetManager.get(AssetDescriptors.CLICK_SOUND);
 
         stage.addActor(createUi());
         Gdx.input.setInputProcessor(stage);   // brez tega gumbi ne dobijo klikov
@@ -93,9 +91,8 @@ public class MenuScreen extends ScreenAdapter {
         playButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                clickSound.play();
-                // zaslon z igro bo narejen v eni od naslednjih nalog
-                Gdx.app.log("MenuScreen", "IGRAJ - igra še ni implementirana");
+                game.playSound(AssetDescriptors.CLICK_SOUND);
+                game.setScreen(new GameScreen(game));
             }
         });
 
@@ -103,8 +100,17 @@ public class MenuScreen extends ScreenAdapter {
         leaderboardButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                clickSound.play();
+                game.playSound(AssetDescriptors.CLICK_SOUND);
                 game.setScreen(new LeaderboardScreen(game));
+            }
+        });
+
+        TextButton settingsButton = new TextButton("NASTAVITVE", skin, GameConfig.STYLE_NUNITO);
+        settingsButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                game.playSound(AssetDescriptors.CLICK_SOUND);
+                game.setScreen(new SettingsScreen(game));
             }
         });
 
@@ -120,6 +126,7 @@ public class MenuScreen extends ScreenAdapter {
         buttonTable.defaults().width(260f).height(64f).padBottom(18f);   // velja za VSE celice
         buttonTable.add(playButton).row();
         buttonTable.add(leaderboardButton).row();
+        buttonTable.add(settingsButton).row();
         buttonTable.add(quitButton).row();
 
         Label footer = new Label("ChessMatija", skin, GameConfig.STYLE_NUNITO);

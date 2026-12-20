@@ -3,7 +3,6 @@ package si.um.feri.dukaric.screen;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.assets.AssetManager;
-import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.scenes.scene2d.Actor;
@@ -13,6 +12,7 @@ import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
@@ -29,9 +29,10 @@ import si.um.feri.dukaric.ChessGame;
 import si.um.feri.dukaric.assets.AssetDescriptors;
 import si.um.feri.dukaric.assets.RegionNames;
 import si.um.feri.dukaric.config.GameConfig;
+import si.um.feri.dukaric.common.GameManager;
 import si.um.feri.dukaric.model.LeaderboardEntry;
 
-/** Lestvica igralcev (zaenkrat "hard-coded" podatki) in gumb za vrnitev v meni. */
+/** Lestvica igralcev in gumb za vrnitev v meni. */
 public class LeaderboardScreen extends ScreenAdapter {
 
     // širine stolpcev – ENAKE za glavo in za vsako vrstico, zato so stolpci poravnani
@@ -59,7 +60,6 @@ public class LeaderboardScreen extends ScreenAdapter {
 
     private Skin skin;
     private TextureAtlas gameplayAtlas;
-    private Sound clickSound;
 
     public LeaderboardScreen(ChessGame game) {
         this.game = game;
@@ -73,7 +73,6 @@ public class LeaderboardScreen extends ScreenAdapter {
 
         skin = assetManager.get(AssetDescriptors.UI_SKIN);
         gameplayAtlas = assetManager.get(AssetDescriptors.GAMEPLAY);
-        clickSound = assetManager.get(AssetDescriptors.CLICK_SOUND);
 
         stage.addActor(createUi());
         Gdx.input.setInputProcessor(stage);
@@ -102,29 +101,6 @@ public class LeaderboardScreen extends ScreenAdapter {
         stage.dispose();
     }
 
-    // ------------------------------------------------------------------ podatki
-
-    /** "Hard-coded" rezultati – kasneje jih bomo brali iz Preferences/datoteke. */
-    private Array<LeaderboardEntry> createEntries() {
-        Array<LeaderboardEntry> entries = new Array<>();
-        entries.add(new LeaderboardEntry("Ana", RegionNames.AVATAR_GUEST, -1, 1795, 38, 15, 14));
-        entries.add(new LeaderboardEntry("Matija", RegionNames.AVATAR_PLAYER, -1, 1840, 42, 8, 11));
-        entries.add(new LeaderboardEntry("Velemojster", RegionNames.BOT, 6, 2210, 70, 9, 3));
-        entries.add(new LeaderboardEntry("Luka", RegionNames.AVATAR_GUEST, -1, 1650, 30, 12, 20));
-        entries.add(new LeaderboardEntry("Mojster", RegionNames.BOT, 5, 1980, 55, 14, 10));
-        entries.add(new LeaderboardEntry("Sara", RegionNames.AVATAR_GUEST, -1, 1588, 27, 6, 22));
-        entries.add(new LeaderboardEntry("Nejc", RegionNames.AVATAR_GUEST, -1, 1502, 19, 10, 21));
-        entries.add(new LeaderboardEntry("Začetnik", RegionNames.BOT, 1, 800, 4, 2, 60));
-        entries.add(new LeaderboardEntry("Eva", RegionNames.AVATAR_GUEST, -1, 1430, 15, 5, 18));
-        entries.add(new LeaderboardEntry("Tim", RegionNames.AVATAR_GUEST, -1, 1105, 8, 3, 25));
-
-        // razvrstimo po oceni padajoče (najboljši na vrhu) -> mesto (#) izračunamo, ne vpisujemo
-        entries.sort((a, b) -> Integer.compare(b.getRating(), a.getRating()));
-        return entries;
-    }
-
-    // ------------------------------------------------------------------ UI
-
     private Actor createUi() {
         Table root = new Table();
         root.setFillParent(true);
@@ -150,7 +126,8 @@ public class LeaderboardScreen extends ScreenAdapter {
             .height(2f).fillX().padTop(4f).padBottom(6f).row();
 
         Table rows = new Table();
-        Array<LeaderboardEntry> entries = createEntries();
+        Array<LeaderboardEntry> entries = GameManager.INSTANCE.loadResults();
+        entries.sort((a, b) -> Integer.compare(b.getRating(), a.getRating()));
         for (int i = 0; i < entries.size; i++) {
             LeaderboardEntry entry = entries.get(i);
             int rank = i + 1;
@@ -182,13 +159,16 @@ public class LeaderboardScreen extends ScreenAdapter {
             rows.add(row).padBottom(2f).row();
         }
 
-        panel.add(rows);
+        ScrollPane scroll = new ScrollPane(rows);
+        scroll.setScrollingDisabled(true, false);
+        panel.add(scroll).height(440f).fillX();
+        stage.setScrollFocus(scroll);
 
         TextButton backButton = new TextButton("NAZAJ", skin, GameConfig.STYLE_NUNITO);
         backButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                clickSound.play();
+                game.playSound(AssetDescriptors.CLICK_SOUND);
                 game.setScreen(new MenuScreen(game));
             }
         });
